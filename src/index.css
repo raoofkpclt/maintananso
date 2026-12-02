@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Design tokens: these become utilities like bg-navy, text-brand, font-hd */
+@theme {
+  --color-navy: #06214f;
+  --color-brand: #0b4dae;
+  --color-leaf: #12a062;
+  --color-leaf-dark: #0e8a54;
+  --color-mist: #f1f6fc;
+  --color-ink: #0d1a33;
+  --color-mute: #53617a;
+  --color-line: #dce5f1;
+
+  --font-hd: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-bd: "Figtree", system-ui, sans-serif;
+
+  --animate-ring: ring 2.4s infinite;
+  @keyframes ring {
+    to {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-bd);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-hd);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
